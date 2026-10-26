@@ -15,8 +15,19 @@ const video = new Video({
 
 app.tree.add(video)
 
-video.once(ImageEvent.LOADED, function (e: ImageEvent) {  // [!code hl:3]
+video.once(ImageEvent.LOADED, function (e: ImageEvent) {  // [!code hl:8]
     console.log(e)
+
+    const videoDom = video.decoder.decoder as HTMLVideoElement
+
+    if (videoDom.readyState !== 4) {
+        (video.decoder.decoder as HTMLVideoElement).addEventListener('canplaythrough', () => {
+            console.log('已缓冲所有数据，可以流畅播放')
+        })
+    } else {
+        console.log('已缓冲所有数据，可以流畅播放')
+    }
+
 })
 
 // 点击 video 暂停/播放视频 // [!code hl:17]

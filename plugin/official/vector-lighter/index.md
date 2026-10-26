@@ -90,14 +90,20 @@ const image = new Image({
     innerShadow: [{
         x: 10,
         y: 5,
-        blur: 20,
+        blur: 30,
         color: '#FF0000AA'
     },
     {
         x: -20,
         y: -5,
-        blur: 20,
+        blur: 30,
         color: '#00FFFFAA'
+    },
+    {
+        x: 0,
+        y: -20,
+        blur: 30,
+        color: '#FFFF00AA'
     }]
 })
 

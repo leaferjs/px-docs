@@ -15,8 +15,12 @@ const app = new App({
     view: window, fill: '#333', editor: {
         bright: true,
         skipNested: true,
+        rotateable: false,
+        skewable: false,
+        flipable: false,
         FlowEditTool: { // 自动布局编辑配置
-            syncResize: true  // 是否同步resize上下、父级元素 // [!code hl]
+            syncResize: true,  // 是否同步resize上下、父级元素 // [!code hl]
+            groupOpening: false
         }
     },
 })

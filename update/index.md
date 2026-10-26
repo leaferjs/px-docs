@@ -1,5 +1,95 @@
 # PxGrow 更新日志
 
+## 2026 / 10 / 26
+
+> **v1.2.6**
+
+### [Flow Editor 插件](/plugin/official/flow-editor/index.md)
+
+> v1.0.0-beta.6
+
+#### 🌱 新增
+
+\- 🌸 增加 groupOpening 配置，双击打开组元素内部时，移动子元素可不显示插入光标
+
+#### 🪲 修复
+
+\- 🌸 修复根 Flow 节点也能被切分的问题
+
+#### 🌷 感谢反馈
+
+@闰土
+
+## 2026 / 10 / 08
+
+> **v1.2.5**
+
+### [Path Node 插件](/plugin/official/path-node/index.md)
+
+> v1.0.2
+
+#### 🪲 修复
+
+\- 🌸 节点添加点在鼠标移动后，状态不能马上回到正常状态的问题
+
+#### 🌷 感谢反馈
+
+@闰土
+
+### [Points Editor 插件](/plugin/official/points-editor/index.md)
+
+### [Shape Editor 插件](/plugin/official/shape-editor/index.md)
+
+### [Motion Editor 插件](/plugin/official/motion-editor/index.md)
+
+> v1.0.1
+
+#### 🌿 优化
+
+\- 🌸 元素锁定后不加载编辑工具
+
+#### 🌷 感谢反馈
+
+@闰土
+
+## 2026 / 09 / 28
+
+### [Flow Editor 插件](/plugin/official/flow-editor/index.md)
+
+> v1.0.0-beta.2
+
+#### 🌱 新增
+
+\- 🌸 完善优化 syncResize 逻辑
+
+\- 🌸 元素增加 syncResize 配置，可阻止同步 resize
+
+### [Image Lighter 插件](/plugin/official/image-lighter/index.md)
+
+> v1.1.6
+
+#### 🌱 新增
+
+\- 🌸 LOD 图片可设置支持的层级范围，方便使用云存储的私有图片
+
+#### 🌷 感谢反馈
+
+@小志
+
+### [Video 插件](/plugin/official/video/index.md)
+
+> v1.0.0-beta.3
+
+#### 🪲 修复
+
+\- 暂停时设置 currentTime 没渲染的问题
+
+\- 暂停后直接执行 forceUpdate() 没有暂停播放的问题
+
+#### 🌷 感谢反馈
+
+@张老爷
+
 ## 2026 / 09 / 17
 
 > **v1.2.3**
@@ -78,7 +168,7 @@
 
 #### 🌿 优化
 
-\-🌸 拆分出 [Path Node 插件](/plugin/official/path-node/index.md), 让 [Linker Editor 插件](/plugin/official/linker-editor/index.md)、[Points Editor 插件](/plugin/official/linker-editor/index.md)可以共用节点代码
+\-🌸 拆分出 [Path Node 插件](/plugin/official/path-node/index.md), 让 [Linker Editor 插件](/plugin/official/linker-editor/index.md)、[Points Editor 插件](/plugin/official/points-editor/index.md)可以共用节点代码
 
 \-🌸 简化配置逻辑代码，共用主版本编辑工具的属性、方法，减少代码量
 

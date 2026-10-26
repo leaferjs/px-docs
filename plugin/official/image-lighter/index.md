@@ -8,7 +8,7 @@ import Case from '/component/Case.vue'
 
 ## 📆 更新日志
 
-当前为 v1.1.5，[查看更新日志](./update.md)。
+当前为 v1.1.6，[查看更新日志](./update.md)。
 
 ## 📦 安装插件（本地安装）
 
@@ -16,7 +16,7 @@ import Case from '/component/Case.vue'
 
 ### 第一步：获取插件包
 
-购买后，你将获得一个名为 `pxgrow-image-lighter-1.1.5.tgz` 的安装包。
+购买后，你将获得一个名为 `pxgrow-image-lighter-1.1.6.tgz` 的安装包。
 
 将该文件放置在你的项目根目录下的 `pxgrow` 文件夹中统一管理，安装后请勿删除。
 
@@ -27,32 +27,32 @@ import Case from '/component/Case.vue'
 ::: code-group
 
 ```sh [npm]
-npm install ./pxgrow/pxgrow-image-lighter-1.1.5.tgz
+npm install ./pxgrow/pxgrow-image-lighter-1.1.6.tgz
 ```
 
 ```sh [pnpm]
-pnpm add ./pxgrow/pxgrow-image-lighter-1.1.5.tgz
+pnpm add ./pxgrow/pxgrow-image-lighter-1.1.6.tgz
 ```
 
 ```sh [yarn]
-yarn add ./pxgrow/pxgrow-image-lighter-1.1.5.tgz
+yarn add ./pxgrow/pxgrow-image-lighter-1.1.6.tgz
 ```
 
 ```sh [bun]
-bun add ./pxgrow/pxgrow-image-lighter-1.1.5.tgz
+bun add ./pxgrow/pxgrow-image-lighter-1.1.6.tgz
 ```
 
 :::
 
 将在 package.json 中自动增加本地依赖:
 
-`"@pxgrow/image-lighter": "file:pxgrow/pxgrow-image-lighter-1.1.5.tgz"`
+`"@pxgrow/image-lighter": "file:pxgrow/pxgrow-image-lighter-1.1.6.tgz"`
 
 ---
 
 或通过 script 标签引入，使用全局变量 PxGrow.imageLighter 访问插件内部功能。
 
-需解压 `pxgrow-image-lighter-1.1.5.tgz` 文件，复制 `package/dist/image-lighter.js` 使用。
+需解压 `pxgrow-image-lighter-1.1.6.tgz` 文件，复制 `package/dist/image-lighter.js` 使用。
 
 ::: code-group
 
@@ -315,10 +315,54 @@ const rect = new Rect({
         // lod层级按需自动获取url, lod层级会从原始图的0.5倍、0.25倍，每层级依次除2递进，直至宽高接近16px为止
         // 如果存在大的lod层级缓存时，不会再次加载小的lod层级图片，会直接通过大的生成小的层级，避免浪费网络资源
         lod: {
-            url: `/image/lod/large-w{width}-h{height}.png`, // lod层级按需自动裁剪url， width、height、level等变量会自动替换为真实url
+            // lod层级按需自动裁剪url， width、height、percent、level等变量会自动替换为真实url，
+            url: `/image/lod/large-w{width}-h{height}.png`, // 允许使用 {percent} 缩放比例, 50 表示 0.5 倍，替换值为 Math.round(scale * 100)
             width: 8000, // 原图宽度
             height: 8000, // 原图高度
             // thumb: -5, // 首次加载的lod层级，-1表示原始图的0.5倍，-2表示0.25倍，每层级依次除2类推，默认会加载最小层级
+        }
+    },
+    editable: true
+})
+
+app.tree.add(rect)
+
+app.waitReady(() => {
+    app.tree.zoom('fit')
+})
+```
+
+### 指定 LOD 层级可用的范围
+
+```ts
+// #Image Lighter [指定LOD层级可用的范围]
+import { App, Rect } from 'leafer-ui'
+import '@leafer-in/editor' // 导入图形编辑器插件
+import '@leafer-in/viewport' // 导入视口插件 (可选)
+import '@leafer-in/view'
+
+import { ImageLighter } from '@pxgrow/image-lighter'  // [!code hl]
+
+const app = new App({ view: window, editor: {}, fill: '#333' })
+
+new ImageLighter(app.tree, {}) // 图片加速
+
+const rect = new Rect({
+    width: 2000,
+    height: 2000,
+    fill: {
+        type: 'image',
+        url: '/image/large.png', // 原图为 8000 * 8000px 的大图
+        mode: 'stretch',
+        // lod层级按需自动获取url, lod层级会从原始图的0.5倍、0.25倍，每层级依次除2递进，直至宽高接近16px为止
+        // 如果存在大的lod层级缓存时，不会再次加载小的lod层级图片，会直接通过大的生成小的层级，避免浪费网络资源
+        lod: {
+            // lod层级按需自动裁剪url， width、height、percent、level等变量会自动替换为真实url，
+            url: `/image/lod/large-w{width}-h{height}.png`, // 允许使用 {percent} 缩放比例, 50 表示 0.5 倍，替换值为 Math.round(scale * 100)
+            width: 8000, // 原图宽度
+            height: 8000, // 原图高度
+            levels: [-3, 1], // 指定 lod层级 可用的范围，url中可以配置 {percent} 缩放比例 // [!code hl]
+            // thumb: -5, // 首次加载的 lod层级，-1表示原始图的0.5倍，-2表示0.25倍，每层级依次除2类推，默认会加载最小层级
         }
     },
     editable: true

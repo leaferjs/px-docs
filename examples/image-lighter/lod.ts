@@ -20,7 +20,8 @@ const rect = new Rect({
         // lod层级按需自动获取url, lod层级会从原始图的0.5倍、0.25倍，每层级依次除2递进，直至宽高接近16px为止
         // 如果存在大的lod层级缓存时，不会再次加载小的lod层级图片，会直接通过大的生成小的层级，避免浪费网络资源
         lod: {
-            url: `/image/lod/large-w{width}-h{height}.png`, // lod层级按需自动裁剪url， width、height、level等变量会自动替换为真实url
+            // lod层级按需自动裁剪url， width、height、percent、level等变量会自动替换为真实url，
+            url: `/image/lod/large-w{width}-h{height}.png`, // 允许使用 {percent} 缩放比例, 50 表示 0.5 倍，替换值为 Math.round(scale * 100)
             width: 8000, // 原图宽度
             height: 8000, // 原图高度
             // thumb: -5, // 首次加载的lod层级，-1表示原始图的0.5倍，-2表示0.25倍，每层级依次除2类推，默认会加载最小层级

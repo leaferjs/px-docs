@@ -8,7 +8,7 @@ Motion Editor —— 轻松编辑运动元素。
 
 ## 📆 更新日志
 
-当前为 v1.0.0，[查看更新日志](./update.md)。
+当前为 v1.0.1，[查看更新日志](./update.md)。
 
 ## 📦 安装插件（本地安装）
 
@@ -16,7 +16,7 @@ Motion Editor —— 轻松编辑运动元素。
 
 ### 第一步：获取插件包
 
-购买后，你将获得一个名为 `pxgrow-motion-editor-1.0.0.tgz` 的安装包。
+购买后，你将获得一个名为 `pxgrow-motion-editor-1.0.1.tgz` 的安装包。
 
 将该文件放置在你的项目根目录下的 `pxgrow` 文件夹中统一管理，安装后请勿删除。
 
@@ -27,32 +27,32 @@ Motion Editor —— 轻松编辑运动元素。
 ::: code-group
 
 ```sh [npm]
-npm install ./pxgrow/pxgrow-motion-editor-1.0.0.tgz
+npm install ./pxgrow/pxgrow-motion-editor-1.0.1.tgz
 ```
 
 ```sh [pnpm]
-pnpm add ./pxgrow/pxgrow-motion-editor-1.0.0.tgz
+pnpm add ./pxgrow/pxgrow-motion-editor-1.0.1.tgz
 ```
 
 ```sh [yarn]
-yarn add ./pxgrow/pxgrow-motion-editor-1.0.0.tgz
+yarn add ./pxgrow/pxgrow-motion-editor-1.0.1.tgz
 ```
 
 ```sh [bun]
-bun add ./pxgrow/pxgrow-motion-editor-1.0.0.tgz
+bun add ./pxgrow/pxgrow-motion-editor-1.0.1.tgz
 ```
 
 :::
 
 将在 package.json 中自动增加本地依赖:
 
-`"@pxgrow/motion-editor": "file:pxgrow/pxgrow-motion-editor-1.0.0.tgz"`
+`"@pxgrow/motion-editor": "file:pxgrow/pxgrow-motion-editor-1.0.1.tgz"`
 
 ---
 
 或通过 script 标签引入，使用全局变量 PxGrow.motionEditor 访问插件内部功能。
 
-需解压 `pxgrow-motion-editor-1.0.0.tgz` 文件，复制 `package/dist/motion-editor.js` 使用。
+需解压 `pxgrow-motion-editor-1.0.1.tgz` 文件，复制 `package/dist/motion-editor.js` 使用。
 
 ::: code-group
 
