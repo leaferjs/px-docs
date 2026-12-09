@@ -1,8 +1,20 @@
 # PxGrow 更新日志
 
+## 2026 / 12 / 08
+
+> **v1.2.8**
+
+### [Flow Editor 插件](/plugin/official/flow-editor/index.md)
+
+> v1.0.0
+
+#### 🌱 新增
+
+\- 🌸 支持显示 gap 属性控制点，[可配置样式或隐藏](../plugin/official/flow-editor/index.md#设置-gap-控制点样式)
+
 ## 2026 / 11 / 10
 
-> **v1.2.6**
+> **v1.2.7**
 
 ### [Path Node 插件](/plugin/official/path-node/index.md)
 
